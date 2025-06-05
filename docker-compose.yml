@@ -1,0 +1,8 @@
+services:
+  proxymanager:
+    image: php:8.4-apache
+    volumes:
+      - ./wwwroot:/var/www/html
+      - ${PROXY_FILE}:/proxy
+    ports:
+      - "9990:80"

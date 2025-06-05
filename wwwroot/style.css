@@ -1,0 +1,262 @@
+/* GENERAL */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f0f2f5;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    font-size: 28px;
+    margin: 0;
+}
+
+/* HEADER */
+.header {
+    position: sticky;
+    top: 0;
+    background: #ffffff;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* FORMULAIRE D'AJOUT */
+.add-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.add-form input[type="text"],
+.add-form input[type="number"] {
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    transition: border-color 0.3s ease;
+    outline: none;
+}
+
+.add-form input:focus {
+    border-color: #0077ff;
+}
+
+.add-form button {
+    padding: 8px 16px;
+    background-color: #0077ff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add-form button:hover {
+    background-color: #005fcc;
+}
+
+/* PROXY BLOCKS */
+.block {
+    background: #ffffff;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 800px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+}
+
+.block:hover {
+    transform: translateY(-2px);
+}
+
+.row {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+/* TEXTAREA + ANIMATION */
+textarea {
+    width: 100%;
+    height: 140px;
+    padding: 10px;
+    font-family: monospace;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    resize: vertical;
+    transition: border-color 0.3s ease;
+}
+
+textarea:focus {
+    border-color: #0077ff;
+    outline: none;
+}
+
+/* BUTTONS */
+button {
+    padding: 6px 12px;
+    margin: 5px 5px 5px 0;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button[name="edit"] {
+    background-color: #28a745;
+    color: white;
+}
+
+button[name="edit"]:hover {
+    background-color: #218838;
+}
+
+button[name="delete"] {
+    background-color: #dc3545;
+    color: white;
+}
+
+button[name="delete"]:hover {
+    background-color: #c82333;
+}
+
+button[type="button"] {
+    background-color: #6c757d;
+    color: white;
+}
+
+button[type="button"]:hover {
+    background-color: #5a6268;
+}
+
+/* DETAILS SECTION WITH ANIMATION */
+.details {
+    display: none;
+    animation: fadeIn 0.3s ease forwards;
+    margin-top: 10px;
+}
+
+.details.open {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .add-form {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .add-form input, .add-form button {
+        width: 100%;
+    }
+}
+
+/* THEME BASE */
+body {
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* THEME CLAIR (par défaut) */
+body {
+    background-color: #f0f2f5;
+    color: #000;
+}
+
+body .block,
+body .header {
+    background-color: #fff;
+    color: #000;
+}
+
+/* THEME SOMBRE */
+body.dark {
+    background-color: #181a1b;
+    color: #f1f1f1;
+}
+
+body.dark .block,
+body.dark .header {
+    background-color: #242526;
+    color: #f1f1f1;
+    border-color: #333;
+}
+
+body.dark textarea,
+body.dark input[type="text"],
+body.dark input[type="number"] {
+    background-color: #2e2e2e;
+    color: #f1f1f1;
+    border-color: #555;
+}
+
+body.dark button {
+    color: #fff;
+}
+
+body.dark button[name="edit"] {
+    background-color: #2d7c3f;
+}
+
+body.dark button[name="delete"] {
+    background-color: #a12626;
+}
+
+body.dark button[type="button"] {
+    background-color: #444;
+}
+
+/* BOUTON THÈME */
+.theme-toggle {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.2);
+}
+
+.popup-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #ffffff;
+    color: #000;
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    font-weight: bold;
+    font-size: 16px;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+/* Mode sombre */
+body.dark .popup-message {
+    background-color: #222;
+    color: #b6fcb6;
+    border: 1px solid #33cc33;
+}
