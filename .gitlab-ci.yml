@@ -18,5 +18,6 @@ deploy:
   script:
     - docker info
     - docker compose up -d
+    - docker ps
   only:
     - main
