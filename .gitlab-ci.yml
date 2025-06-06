@@ -1,9 +1,15 @@
+image: docker:latest
+
+services:
+  - docker:dind
+
 stages:
   - deploy
 
 deploy:
   stage: deploy
   script:
+    - docker info  # vérifier que Docker fonctionne
     - docker compose up -d
   only:
     - main
