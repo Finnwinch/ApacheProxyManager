@@ -5,4 +5,4 @@ services:
       - ./wwwroot:/var/www/html
       - ${PROXY_FILE}:/proxy
     ports:
-      - "9990:80"
+      - "9937:80"
