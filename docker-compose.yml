@@ -6,3 +6,14 @@ services:
       - ${PROXY_FILE}:/proxy
     ports:
       - "9990:80"
+
+  runner:
+    image: gitlab/gitlab-runner:latest
+    container_name: gitlab-runner
+    restart: always
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock  # IMPORTANT pour accéder à Docker
+      - gitlab_runner_config:/etc/gitlab-runner
+
+volumes:
+  gitlab_runner_config:
