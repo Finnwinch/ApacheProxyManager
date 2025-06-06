@@ -9,6 +9,7 @@ stages:
 deploy:
   stage: deploy
   script:
+    - unset DOCKER_HOST
     - docker info  # vérifier que Docker fonctionne
     - docker compose up -d
   only:
