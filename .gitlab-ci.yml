@@ -10,7 +10,12 @@ deploy:
   stage: deploy
   script:
     - unset DOCKER_HOST
-    - docker info  # vérifier que Docker fonctionne
-    - docker compose up -d
+    - docker info
+
+    - docker compose down --volumes --remove-orphans
+    - docker system prune -af
+
+    - docker compose up --build -d
+
   only:
     - main
