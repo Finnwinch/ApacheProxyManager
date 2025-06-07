@@ -259,7 +259,7 @@ if (isset($_SESSION['apache_status'])) {
     </div>
     <form method="POST" class="add-form" style="display: flex; align-items: center;height: 40px">
         <input type="text" name="server_name" placeholder="sous domaine" required>
-        <input type="number" name="port" placeholder="redirection port" required min="8000" max="9000">
+        <input type="number" name="port" placeholder="redirection port" required min="8000" max="9999">
         <button type="submit" name="add" value="1" style="margin-bottom: 15px">Ajouter</button>
     </form>
 </div>
