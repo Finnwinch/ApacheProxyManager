@@ -250,7 +250,10 @@ if (isset($_SESSION['apache_status'])) {
 
 <div class="header">
     <div style="display: flex; align-items: center; gap: 10px;">
-        <h1 style="margin: 0;">Gestionnaire Proxy</h1>
+        <div style="display:flex;flex-direction:column;">
+            <h1 style="margin: 0;">ProxyManager</h1>
+            <img src="proxy manager.png" alt="logo">
+        </div>
         <button id="themeToggle" class="theme-toggle" style="font-size: 18px;">🌙</button>
         <button id="maskToggle" style="font-size: 18px; background: transparent">🎭</button>
         <form method="POST" style="display:inline;">
