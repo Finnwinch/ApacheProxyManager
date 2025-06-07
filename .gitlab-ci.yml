@@ -9,11 +9,11 @@ stages:
 deploy:
   stage: deploy
   before_script:
-    - mkdir -p ~/.ssh
-    - echo "$SSH" > ~/.ssh/id_rsa
-    - chmod 600 ~/.ssh/id_rsa
-    - echo -e "Host *\n\tStrictHostKeyChecking no\n\tUserKnownHostsFile=/dev/null\n" > ~/.ssh/config
-    - chmod 600 ~/.ssh/config
+  - apt-get update && apt-get install -y openssh-client
+  - mkdir -p ~/.ssh
+  - echo "$SSH" > ~/.ssh/id_rsa
+  - chmod 600 ~/.ssh/id_rsa
+  - ssh-keyscan -p 717 10.0.0.205 >> ~/.ssh/known_hosts
   script:
     - unset DOCKER_HOST
     - docker info
