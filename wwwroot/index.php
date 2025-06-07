@@ -89,43 +89,42 @@ EOT;
         header("Location: index.php");
         exit;
     } elseif (isset($_POST['reload_apache'])) {
-        $apiUrl = "http://10.0.0.205:8000/exec";
-    $apiKey = "7Qqozexd8Guv-7PqTIEPtw~.V8LDppNiO4h|vEd1/23=OSaU";
-    $cmd = "sudo a2enmod rewrite && sudo systemctl restart apache2";
+        $apiUrl = "http://0.0.0.0:8000/exec";
+        $apiKey = "7Qqozexd8Guv-7PqTIEPtw~.V8LDppNiO4h|vEd1/23=OSaU";
+        $cmd = "sudo a2enmod rewrite && sudo systemctl restart apache2";
 
-    $url = $apiUrl . "?cmd=" . urlencode($cmd);
+        $url = $apiUrl . "?cmd=" . urlencode($cmd);
 
-    $ch = curl_init();
+        $ch = curl_init();
 
-    curl_setopt($ch, CURLOPT_URL, $url);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_HTTPHEADER, [
-        "X-API-Key: $apiKey"
-    ]);
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            "X-API-Key: $apiKey"
+        ]);
 
-    $response = curl_exec($ch);
-    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    $curlError = curl_error($ch);
+        $response = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $curlError = curl_error($ch);
 
-    curl_close($ch);
+        curl_close($ch);
 
-    if ($curlError) {
-        $_SESSION['apache_status'] = "❌ Erreur cURL : " . $curlError;
-    } elseif ($httpCode !== 200) {
-        $_SESSION['apache_status'] = "❌ Erreur HTTP $httpCode lors de la requête API.";
-    } else {
-        // Ici on peut décoder la réponse JSON pour vérifier s’il y a une erreur dans l’API
-        $data = json_decode($response, true);
-
-        if (isset($data['error'])) {
-            $_SESSION['apache_status'] = "❌ Erreur lors du rechargement Apache : " . $data['error'];
+        if ($curlError) {
+            $_SESSION['apache_status'] = "❌ Erreur cURL : " . $curlError;
+        } elseif ($httpCode !== 200) {
+            $_SESSION['apache_status'] = "❌ Erreur HTTP $httpCode lors de la requête API.";
         } else {
-            $_SESSION['apache_status'] = "✅ Apache rechargé avec succès.";
-        }
-    }
+            $data = json_decode($response, true);
 
-    header("Location: index.php");
-    exit;
+            if (isset($data['error'])) {
+                $_SESSION['apache_status'] = "❌ Erreur lors du rechargement Apache : " . $data['error'];
+            } else {
+                $_SESSION['apache_status'] = "✅ Apache rechargé avec succès.";
+            }
+        }
+
+        header("Location: index.php");
+        exit;
     } elseif (isset($_POST['edit'])) {
         $id = intval($_POST['edit_id']);
         $edited = trim($_POST['edit_proxy']);
