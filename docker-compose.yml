@@ -3,6 +3,6 @@ services:
     build: .
     container_name: proxymanager
     volumes:
-      - ${PROXY_FILE}:/proxy
+      - ${PROXY_FILE}:/proxy:rw
     ports:
       - "9937:80"
