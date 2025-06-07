@@ -92,7 +92,7 @@ EOT;
         $output = [];
         $return_var = 0;
 
-        exec("ssh deployuser@10.0.0.205 'sudo a2enmod rewrite && sudo systemctl restart apache2' 2>&1", $output, $return_var);
+        exec("ssh -p 717 deployuser@10.0.0.205 'sudo a2enmod rewrite && sudo systemctl restart apache2' 2>&1", $output, $return_var);
 
         $_SESSION['apache_status'] = $return_var === 0
             ? "✅ Apache rechargé avec succès."
