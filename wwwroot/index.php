@@ -249,17 +249,21 @@ if (isset($_SESSION['apache_status'])) {
 ?>
 
 <div class="header">
-    <div style="display: flex; align-items: center; gap: 10px;">
-        <div style="display:flex;flex-direction:column;">
-            <h1 style="margin: 0;">ProxyManager</h1>
-            <img src="proxy manager.png" alt="logo">
-        </div>
-        <button id="themeToggle" class="theme-toggle" style="font-size: 18px;">🌙</button>
-        <button id="maskToggle" style="font-size: 18px; background: transparent">🎭</button>
+    <div style="display: flex; align-items: row; gap: 10px;">
+        <h1 style="margin-left:118px;margin-top:7.5px">ProxyManager</h1>
+        <button id="themeToggle" class="theme-toggle" style="font-size: 18px;margin-right:0">🌙</button>
+        <button id="maskToggle" style="font-size: 18px; background: transparent;margin-right:0">🎭</button>
         <form method="POST" style="display:inline;">
-            <button type="submit" name="reload_apache" value="1" style="font-size: 18px; background: transparent">🔄</button>
+            <button type="submit" name="reload_apache" value="1" style="font-size: 18px; background: transparent; height: 40px;margin-right:0">🔄</button>
         </form>
     </div>
+    <img src="proxy manager.png" width="125" height="125" alt="logo" style="
+        position: fixed;
+        left: 10px;
+        object-fit: contain;
+        margin-top: 15px;
+        z-index: 1000;
+    ">
     <form method="POST" class="add-form" style="display: flex; align-items: center;height: 40px">
         <input type="text" name="server_name" placeholder="sous domaine" required>
         <input type="number" name="port" placeholder="redirection port" required min="8000" max="9999">
