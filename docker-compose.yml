@@ -6,3 +6,8 @@ services:
       - ${PROXY_FILE}:/proxy:rw
     ports:
       - "9937:80"
+    networks:
+      - proxynet
+networks:
+  proxynet:
+    driver: bridge
