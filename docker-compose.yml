@@ -1,6 +1,7 @@
 services:
   proxymanager:
     build: .
+    image: proxymanager:latest
     container_name: proxymanager
     volumes:
       - ${PROXY_FILE}:/proxy:rw
