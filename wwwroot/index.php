@@ -61,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $port = trim($_POST['port']);
         if ($serverName !== '' && is_numeric($port)) {
             $newBlock = <<<EOT
-<VirtualHost *:80>
+<VirtualHost *:80 *:443>
     ServerName $serverName.wortoone.ca
 
     RewriteEngine On
