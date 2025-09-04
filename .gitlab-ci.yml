@@ -5,6 +5,15 @@ services:
 
 stages:
   - deploy
+  - stop
+
+stop:
+  stage: stop
+  when: manual
+  script:
+    - unset DOCKER_HOST
+    - docker compose down --volumes --remove-orphans
+    - docker system prune -af
 
 deploy:
   stage: deploy
