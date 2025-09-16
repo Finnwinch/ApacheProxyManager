@@ -1,4 +1,3 @@
-/* GENERAL */
 body {
     font-family: 'Segoe UI', sans-serif;
     background: #f0f2f5;
@@ -11,7 +10,6 @@ h1 {
     margin: 0;
 }
 
-/* HEADER */
 .header {
     position: sticky;
     top: 0;
@@ -25,7 +23,6 @@ h1 {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
-/* FORMULAIRE D'AJOUT */
 .add-form {
     display: flex;
     gap: 10px;
@@ -60,7 +57,6 @@ h1 {
     background-color: #005fcc;
 }
 
-/* PROXY BLOCKS */
 .block {
     background: #ffffff;
     margin: 20px auto;
@@ -80,7 +76,6 @@ h1 {
     font-size: 16px;
 }
 
-/* TEXTAREA + ANIMATION */
 textarea {
     width: 100%;
     height: 140px;
@@ -98,7 +93,6 @@ textarea:focus {
     outline: none;
 }
 
-/* BUTTONS */
 button {
     padding: 6px 12px;
     margin: 5px 5px 5px 0;
@@ -135,7 +129,6 @@ button[type="button"]:hover {
     background-color: #5a6268;
 }
 
-/* DETAILS SECTION WITH ANIMATION */
 .details {
     display: none;
     animation: fadeIn 0.3s ease forwards;
@@ -151,7 +144,6 @@ button[type="button"]:hover {
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* RESPONSIVE */
 @media (max-width: 768px) {
     .header {
         flex-direction: column;
@@ -170,12 +162,10 @@ button[type="button"]:hover {
     }
 }
 
-/* THEME BASE */
 body {
     transition: background-color 0.3s, color 0.3s;
 }
 
-/* THEME CLAIR (par défaut) */
 body {
     background-color: #f0f2f5;
     color: #000;
@@ -187,7 +177,6 @@ body .header {
     color: #000;
 }
 
-/* THEME SOMBRE */
 body.dark {
     background-color: #181a1b;
     color: #f1f1f1;
@@ -224,7 +213,6 @@ body.dark button[type="button"] {
     background-color: #444;
 }
 
-/* BOUTON THÈME */
 .theme-toggle {
     background: none;
     border: none;
@@ -254,7 +242,6 @@ body.dark button[type="button"] {
     transition: opacity 0.5s ease;
 }
 
-/* Mode sombre */
 body.dark .popup-message {
     background-color: #222;
     color: #b6fcb6;

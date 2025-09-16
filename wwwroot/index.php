@@ -279,7 +279,7 @@ if (isset($_SESSION['apache_status'])) {
         <button id="themeToggle" class="theme-toggle" style="font-size: 18px;margin-right:0">🌙</button>
         <button id="maskToggle" style="font-size: 18px; background: transparent;margin-right:0">🎭</button>
         <form method="POST" style="display:inline;">
-            <button type="submit" name="reload_apache" value="1" style="font-size: 18px; background: transparent; height: 40px;margin-right:0">🔄</button>
+            <button disabled type="submit" name="reload_apache" value="1" style="font-size: 18px; background: transparent; height: 40px;margin-right:0">🔄</button>
         </form>
     </div>
     <img src="proxy manager.png" width="125" height="125" alt="logo" style="
